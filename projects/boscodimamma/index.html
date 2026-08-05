@@ -7,11 +7,19 @@
 <title>Il Bosco di Mamma</title>
 
 <!-- ===== Anteprima link (WhatsApp) =====
-     Metti "og-preview.jpg" (1200x630) in questa cartella e sostituisci TU-DOMINIO -->
+     og-preview.jpg (1200x630) sta in questa cartella. WhatsApp vuole un URL
+     assoluto https e tiene in cache l'anteprima: se cambi l'immagine e vuoi
+     rivederla subito, condividi il link con ?v=2 in fondo. -->
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://zanellastefano.com/projects/boscodimamma/">
 <meta property="og:title" content="Il Bosco di Mamma">
 <meta property="og:description" content="Buon compleanno! Cammina nel bosco, raccogli funghi ed erbe, schiva l'orso... e chiama Turi.">
-<meta property="og:image" content="https://TU-DOMINIO/projects/boscodimamma/og-preview.jpg">
+<meta property="og:image" content="https://zanellastefano.com/projects/boscodimamma/og-preview.jpg">
+<meta property="og:image:secure_url" content="https://zanellastefano.com/projects/boscodimamma/og-preview.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mamma cammina nel bosco, Turi fulmina l'orso con gli occhi laser">
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -384,7 +392,10 @@ const KINDS = {
   /* geometria: in piedi mamma occupa da GROUND-92 a GROUND; accucciata da
      GROUND-46 a GROUND. Gli ostacoli "alti" stanno sotto -92 e sopra -46,
      così ci si passa solo abbassandosi. */
-  orso    : {cat:'bad',  w:80,h:66, off:34,  img:'orso'},   // hitbox < disegno: perdona
+  /* ds = quanto è grande il disegno rispetto all'altezza della hitbox.
+     Per l'orso 1.03 tiene le zampe esattamente sul terreno e lascia solo
+     ~5px di sporgenza per lato: sembra grosso ma non ruba colpi. */
+  orso    : {cat:'bad',  w:80,h:66, off:34,  img:'orso', ds:1.03},
   rovo    : {cat:'bad',  w:60,h:44, off:22,  img:'rovo'},
   ramo    : {cat:'bad',  w:110,h:44, off:80, img:'ramo'},
   vespe   : {cat:'bad',  w:56,h:40, off:84,  img:'vespe'}
@@ -823,7 +834,7 @@ function drawEntity(e){
   }
   if (has(K.img)){
     const im = IMG[K.img];
-    const h = e.h * 1.25, w = im.width/im.height * h;
+    const h = e.h * (K.ds || 1.25), w = im.width/im.height * h;
     ctx.drawImage(im, e.x - w/2, e.y - h/2, w, h);
   } else ph(e);
   if (e.dead) ctx.restore();

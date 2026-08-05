@@ -33,7 +33,7 @@ il gioco scala l'immagine: falle almeno 2× per gli schermi retina.
 
 | File | Dimensione | Note |
 |---|---|---|
-| `orso.png` | ~230×200 | Orso **rivolto verso sinistra** (guarda mamma che arriva). La collisione è più piccola del disegno, quindi puoi disegnarlo bello grosso. |
+| `orso.png` | ✅ **fatto** — 999×754 | Orso rivolto verso sinistra. Sfondo bianco e riga di terra rimossi. Viene disegnato 90×68 (`ds:1.03` in `KINDS`), cioè zampe esattamente sul terreno e ~5px di sporgenza per lato rispetto alla collisione: sembra grosso ma non ruba colpi. |
 | `rovo.png` | ~150×110 | Cespuglio di rovi con more. |
 | `ramo.png` | ~280×110 | Ramo basso che pende: si passa **abbassandosi**. |
 | `vespe.png` | ~140×100 | Sciame di vespe/api. |
@@ -49,9 +49,20 @@ il gioco scala l'immagine: falle almeno 2× per gli schermi retina.
 
 ## Anteprima WhatsApp
 
-Metti `og-preview.jpg` (1200×630) nella cartella **sopra** questa
-(`projects/boscodimamma/`) e nell'`index.html` sostituisci `TU-DOMINIO` con il
-dominio vero, es. `stezan.github.io`.
+✅ **fatta**: `../og-preview.jpg` (1200×630), generata dai tre disegni veri
+(mamma, Turi, orso) con i laser che partono dall'occhio di Turi. I meta tag
+puntano già a `https://zanellastefano.com/projects/boscodimamma/`.
+
+WhatsApp **tiene in cache** le anteprime: se rigeneri l'immagine e vuoi
+rivederla subito, condividi il link con qualcosa in fondo, es.
+`...boscodimamma/?v=2`.
+
+## Come vengono disegnati gli oggetti
+
+Ogni oggetto viene disegnato alto `h × ds` dove `h` è l'altezza della sua
+collisione e `ds` vale 1.25 se non specificato (vedi `KINDS` in `index.html`),
+centrato sul punto dell'oggetto. Se un disegno nuovo ti sembra troppo grande,
+troppo piccolo o affonda nel terreno, si aggiusta cambiando solo `ds`.
 
 ## Volendo cambiare i nomi dei file
 
