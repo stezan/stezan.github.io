@@ -73,6 +73,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .spin{animation:spin 40s linear infinite}.spin-r{animation:spin 26s linear infinite reverse}
 @keyframes spin{to{transform:rotate(360deg)}}
 #s-lock .title{font-size:clamp(46px,15vw,86px);margin:8px 0 6px}
+#s-lock .riddle{color:var(--gold-hi);font-style:italic;margin-top:12px}
 #lockForm{display:flex;flex-direction:column;align-items:center;gap:18px;margin-top:26px;width:100%}
 #code{width:min(82vw,300px);font-family:var(--serif);font-weight:700;font-size:20px;letter-spacing:.3em;text-align:center;text-transform:uppercase;
   color:var(--gold-hi);background:rgba(1,10,19,.75);border:1px solid var(--gold-dk);border-radius:0;padding:14px 10px;outline:none;
@@ -317,6 +318,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   <p class="kicker">Un portale sigillato</p>
   <h1 class="title">LA LANDA</h1>
   <p class="sub">Solo chi conosce la parola può attraversarlo.</p>
+  <p class="sub riddle">Qual è il nome del manager più pazzo di League of Legends?</p>
   <form id="lockForm" autocomplete="off">
     <input id="code" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="La parola d'ordine" maxlength="24">
     <button class="btn-gold pulse" type="submit">EVOCA</button>
@@ -474,8 +476,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
    ===================================================================== */
 const CONFIG = {
   name: 'Davide',
-  // hash FNV-1a della parola d'ordine ("jungler"), così non è leggibile nel sorgente.
-  codeHash: 0x9e506b62,
+  // hash FNV-1a della parola d'ordine ("romain"), così non è leggibile nel sorgente.
+  codeHash: 0xb5f4ed87,
   ticket: {
     serial: 'N° 0001',
     league: 'League of Legends',
@@ -1464,7 +1466,7 @@ document.addEventListener('dblclick', e=>e.preventDefault());
 
 /* ===================================================================== flow */
 let wrong=0;
-const WRONG_MSG=['La Landa non riconosce questa parola.','Il portale resta chiuso. Riprova, evocatore.','Pensa a chi non sta in nessuna corsia…','Indizio: vive tra gli alberi, e arriva quando meno te lo aspetti.','Ultimo indizio: J _ _ _ _ _ _'];
+const WRONG_MSG=['La Landa non riconosce questa parola.','Il portale resta chiuso. Riprova, evocatore.','Il sigillo attende ancora la parola giusta…','Indizio: sono sei lettere.','Ultimo indizio: R _ _ _ _ _'];
 $('#lockForm').addEventListener('submit', e=>{
   e.preventDefault(); const inp=$('#code'), v=inp.value.trim().toLowerCase();
   audioInit();
